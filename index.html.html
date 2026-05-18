@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesquisa de Mercado — Pneus Automotivos no Mercado Livre | Della Via Pneus 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink:      #0f1117;
+  --ink2:     #3a3d4a;
+  --muted:    #6b7280;
+  --rule:     #e4e6ed;
+  --bg:       #f7f8fc;
+  --white:    #ffffff;
+  --gold:     #c9942a;
+  --gold-lt:  #f5e8ce;
+  --gold-mid: #e8c97a;
+  --navy:     #1b2752;
+  --navy-lt:  #eaecf6;
+  --red:      #b91c1c;
+  --red-lt:   #fef2f2;
+  --green:    #166534;
+  --green-lt: #f0fdf4;
+  --amber:    #92400e;
+  --amber-lt: #fffbeb;
+  --blue:     #1e40af;
+  --blue-lt:  #eff6ff;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* PAGE */
+.page { max-width: 980px; margin: 0 auto; padding: 56px 72px 40px; }
+
+/* FOOTER */
+.page-footer { display: flex; justify-content: flex-end; align-items: center; margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.ecom-logo { display: flex; align-items: center; gap: 7px; text-decoration: none; }
+.ecom-logo-mark { width: 26px; height: 26px; border-radius: 6px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #fff; }
+.ecom-logo-text { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .4px; line-height: 1.2; }
+.ecom-logo-text span { display: block; font-weight: 300; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* COVER */
+.cover { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.cover-inner { max-width: 980px; margin: 0 auto; padding: 64px 72px 52px; position: relative; z-index: 2; }
+.cover::before { content: ''; position: absolute; top: -120px; right: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(201,148,42,.18) 0%, transparent 70%); }
+.cover::after { content: ''; position: absolute; bottom: -80px; left: 180px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(201,148,42,.09) 0%, transparent 70%); }
+.cover-eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(201,148,42,.45); border-radius: 20px; padding: 5px 14px; font-size: 11.5px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold-mid); margin-bottom: 28px; }
+.cover-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.dv-logoblock { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: var(--r-md); padding: 10px 16px; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+.dv-monogram { width: 42px; height: 42px; border-radius: 8px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -1px; }
+.dv-name { font-size: 15px; font-weight: 600; color: #fff; line-height: 1.2; }
+.dv-sub { font-size: 10px; color: rgba(255,255,255,.5); letter-spacing: .3px; }
+.cover h1 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 800; line-height: 1.08; margin-bottom: 18px; max-width: 640px; color: #fff; }
+.cover h1 em { color: var(--gold-mid); font-style: normal; }
+.cover-lead { font-size: 16px; color: rgba(255,255,255,.68); margin-bottom: 44px; max-width: 500px; line-height: 1.65; }
+.cover-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+.cover-pill { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 4px 13px; font-size: 12px; color: rgba(255,255,255,.75); }
+.cover-meta { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; gap: 20px; }
+.cover-meta-item label { display: block; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,.38); margin-bottom: 5px; }
+.cover-meta-item span { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88); }
+.cover-footer { display: flex; justify-content: flex-end; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
+.cover-ecom { display: flex; align-items: center; gap: 7px; }
+.cover-ecom-mark { width: 26px; height: 26px; border-radius: 6px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: #fff; }
+.cover-ecom-text { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.45); letter-spacing: .4px; line-height: 1.2; }
+.cover-ecom-text span { display: block; font-weight: 300; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* HEADINGS */
+.sec-eyebrow { display: inline-block; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-bottom: 6px; }
+h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--gold); display: inline-block; }
+h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 10px; margin-top: 22px; }
+p { margin-bottom: 12px; color: var(--ink2); line-height: 1.78; }
+ul, ol { padding-left: 18px; }
+li { color: var(--ink2); margin-bottom: 7px; line-height: 1.7; font-size: 14.5px; }
+strong { color: var(--ink); font-weight: 600; }
+.section { margin-bottom: 52px; }
+hr.divider { border: none; border-top: 1px solid var(--rule); margin: 44px 0; }
+
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 28px; }
+.kpi { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 18px 16px 16px; position: relative; overflow: hidden; }
+.kpi::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.kpi.red::after { background: var(--red); }
+.kpi.green::after { background: var(--green); }
+.kpi.blue::after { background: var(--blue); }
+.kpi-val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 5px; }
+.kpi-lbl { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.kpi-delta { font-size: 12px; font-weight: 600; margin-top: 7px; }
+.kpi-delta.up { color: var(--green); }
+.kpi-delta.down { color: var(--red); }
+
+/* TABLE */
+.tbl-wrap { border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead th { background: var(--navy); color: rgba(255,255,255,.88); font-size: 11.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; padding: 12px 14px; text-align: left; }
+tbody tr { border-bottom: 1px solid var(--rule); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--navy-lt); }
+tbody td { padding: 11px 14px; color: var(--ink2); vertical-align: middle; }
+
+/* BADGES */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.b-gold  { background: var(--gold-lt);  color: var(--amber); }
+.b-green { background: var(--green-lt); color: var(--green); }
+.b-red   { background: var(--red-lt);   color: var(--red); }
+.b-blue  { background: var(--blue-lt);  color: var(--blue); }
+.b-gray  { background: #f0f1f5;         color: #4b5563; }
+.b-navy  { background: var(--navy-lt);  color: var(--navy); }
+
+/* CALLOUTS */
+.callout { border-radius: var(--r-md); padding: 16px 20px; margin-bottom: 18px; }
+.callout p { margin: 0; font-size: 14px; line-height: 1.75; }
+.callout.info    { background: var(--blue-lt);   border-left: 3px solid var(--blue); }
+.callout.info p  { color: #1e3a8a; }
+.callout.warn    { background: var(--amber-lt);  border-left: 3px solid #d97706; }
+.callout.warn p  { color: var(--amber); }
+.callout.danger  { background: var(--red-lt);    border-left: 3px solid var(--red); }
+.callout.danger p { color: #7f1d1d; }
+.callout.success { background: var(--green-lt);  border-left: 3px solid #16a34a; }
+.callout.success p { color: #14532d; }
+.callout.gold    { background: var(--gold-lt);   border-left: 3px solid var(--gold); }
+.callout.gold p  { color: var(--amber); }
+
+/* DARK BOX */
+.dark-box { background: var(--navy); border-radius: var(--r-lg); padding: 24px 28px; margin-bottom: 20px; }
+.dark-box h3 { color: var(--gold-mid) !important; margin-top: 0; font-size: 15px; }
+.dark-box p  { color: rgba(255,255,255,.88) !important; font-size: 14.5px; }
+.dark-box ul { color: rgba(255,255,255,.82) !important; font-size: 14.5px; }
+.dark-box li { color: rgba(255,255,255,.82) !important; margin-bottom: 7px; }
+.dark-box strong { color: #ffffff !important; font-weight: 600; }
+
+/* CARD */
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 20px 22px; }
+.card h3 { margin-top: 0; }
+
+/* BRAND ITEM */
+.brand-item { display: flex; align-items: flex-start; gap: 12px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-md); padding: 14px 16px; margin-bottom: 10px; }
+.brand-dot { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; }
+.brand-name { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.brand-desc { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+/* OPP CARD */
+.opp-card { background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: var(--r-lg); padding: 18px 20px; }
+.opp-card h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.opp-card p  { font-size: 12.5px; color: var(--ink2); margin: 0; line-height: 1.6; }
+
+/* COMPLAINT */
+.complaint { background: var(--white); border: 1px solid var(--rule); border-left: 3px solid var(--red); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 14px 18px; margin-bottom: 12px; }
+.complaint-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.complaint-src { font-size: 11.5px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: .5px; }
+.complaint-date { font-size: 11.5px; color: var(--muted); }
+.complaint-title { font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.complaint-body { font-size: 13.5px; color: var(--ink2); line-height: 1.7; margin: 0; font-style: italic; }
+
+/* FAQ */
+.faq { border-bottom: 1px solid var(--rule); padding: 13px 0; }
+.faq-q { font-weight: 600; color: var(--navy); font-size: 14.5px; margin-bottom: 4px; }
+.faq-a { color: var(--ink2); font-size: 14px; margin: 0; }
+
+/* TAG */
+.tag { display: inline-block; background: var(--navy-lt); color: var(--navy); font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 4px; margin: 2px; }
+
+/* STARS */
+.stars { color: var(--gold); letter-spacing: 1px; font-size: 15px; }
+
+/* GRID */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* OPP CARD */
+.opp-card { background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--gold); border-radius: var(--r-lg); padding: 18px 20px; }
+.opp-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.opp-card p  { font-size: 13.5px; color: var(--ink2); margin: 0; line-height: 1.65; }
+
+/* BRAND ITEM */
+.brand-item { display: flex; align-items: flex-start; gap: 12px; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-md); padding: 14px 16px; margin-bottom: 10px; }
+.brand-dot { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; }
+.brand-name { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.brand-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+/* DELLA VIA BANNER */
+.dv-banner { background: linear-gradient(135deg, var(--navy) 0%, #2a3875 100%); border-radius: var(--r-lg); padding: 28px 32px; margin-bottom: 24px; position: relative; overflow: hidden; }
+.dv-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(201,148,42,.14) 0%, transparent 70%); }
+.dv-banner-grid { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; position: relative; z-index: 1; }
+.dv-logo-blk { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: var(--r-md); padding: 18px 20px; text-align: center; min-width: 148px; }
+.dv-logo-big { width: 60px; height: 60px; border-radius: 14px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -1px; margin: 0 auto 10px; }
+.dv-logo-nm  { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.2; }
+.dv-logo-sl  { font-size: 11px; color: var(--gold-mid); margin-top: 3px; }
+.dv-banner h3 { color: var(--gold-mid) !important; font-size: 18px; margin-top: 0; margin-bottom: 8px; font-family: 'Playfair Display', serif; font-weight: 700; }
+.dv-banner p  { color: rgba(255,255,255,.9) !important; font-size: 14.5px; margin-bottom: 14px; }
+.dv-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.dv-stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: var(--r-sm); padding: 10px 14px; }
+.dv-stat-val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold-mid); }
+.dv-stat-lbl { font-size: 11px; color: rgba(255,255,255,.6); margin-top: 1px; }
+
+/* SOURCES */
+.sources-section { background: var(--navy); padding: 44px 72px; margin-top: 60px; }
+.sources-inner { max-width: 980px; margin: 0 auto; }
+.sources-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.sources-title    { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold-mid); }
+.sources-subtitle { font-size: 12px; color: rgba(255,255,255,.42); margin-top: 4px; }
+.sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin-bottom: 28px; }
+.src-item { display: flex; gap: 8px; align-items: flex-start; }
+.src-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.src-text { font-size: 12.5px; color: rgba(255,255,255,.65); line-height: 1.6; }
+.src-text strong { color: rgba(255,255,255,.88); font-weight: 600; }
+.sources-footer { border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+.sources-disclaimer { font-size: 11.5px; color: rgba(255,255,255,.38); max-width: 620px; line-height: 1.55; }
+.src-ecom { display: flex; align-items: center; gap: 8px; }
+.src-ecom-mark { width: 30px; height: 30px; border-radius: 7px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #fff; }
+.src-ecom-text { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.5); line-height: 1.2; }
+.src-ecom-text span { display: block; font-weight: 300; font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ CAPA ══════════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Pesquisa de Mercado · Edição 2026</div>
+    <div class="dv-logoblock">
+      <div class="dv-monogram">DV</div>
+      <div><div class="dv-name">Della Via Pneus</div><div class="dv-sub">Quer economia? Passa na #dellavia!</div></div>
+    </div>
+    <h1>Pneus Automotivos no<br><em>Mercado Livre Brasil</em></h1>
+    <p class="cover-lead">Análise estratégica completa do segmento: crescimento, produtos, concorrência, oportunidades, cadastros, precificação e comportamento do consumidor — com foco na atuação da Della Via Pneus no canal digital.</p>
+    <div class="cover-pills">
+      <span class="cover-pill">Crescimento por categoria</span>
+      <span class="cover-pill">Produtos mais vendidos</span>
+      <span class="cover-pill">Oportunidades Della Via</span>
+      <span class="cover-pill">Palavras-chave buscadas</span>
+      <span class="cover-pill">Análise da concorrência</span>
+      <span class="cover-pill">Cadastros em catálogo</span>
+      <span class="cover-pill">Monitoramento &amp; repricing</span>
+      <span class="cover-pill">Reclamações reais</span>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><label>Plataforma</label><span>Mercado Livre Brasil</span></div>
+      <div class="cover-meta-item"><label>Período dos dados</label><span>2024 – 2026</span></div>
+      <div class="cover-meta-item"><label>Publicação</label><span>Maio de 2026</span></div>
+      <div class="cover-meta-item"><label>Fontes principais</label><span>ANIP · IMARC · Reclame Aqui</span></div>
+    </div>
+    <div class="cover-footer">
+      <div class="cover-ecom">
+        <div class="cover-ecom-mark">E</div>
+        <div class="cover-ecom-text">Ecom Solutions<span>Consultoria Certificada ML</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DELLA VIA ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">Apresentação</p>
+    <h2>Della Via Pneus — Perfil e Oportunidade Digital</h2>
+
+    <div class="dv-banner">
+      <div class="dv-banner-grid">
+        <div class="dv-logo-blk">
+          <div class="dv-logo-big">DV</div>
+          <div class="dv-logo-nm">Della Via Pneus</div>
+          <div class="dv-logo-sl">"Quer economia?<br>Passa na #dellavia!"</div>
+        </div>
+        <div>
+          <h3>Uma das maiores redes de pneus e centros automotivos do Brasil</h3>
+          <p>Fundada em 1957 em São Paulo, a Della Via Pneus é referência no mercado automotivo nacional há mais de 65 anos. Maior revendedora Pirelli da América Latina e distribuidora oficial Bridgestone e Firestone, opera em SP, RJ e PR com Car Centers e Truck Centers de alta capacidade técnica.</p>
+          <div class="dv-stats">
+            <div class="dv-stat"><div class="dv-stat-val">50+</div><div class="dv-stat-lbl">Pontos de venda</div></div>
+            <div class="dv-stat"><div class="dv-stat-val">10</div><div class="dv-stat-lbl">Truck Centers</div></div>
+            <div class="dv-stat"><div class="dv-stat-val">40+</div><div class="dv-stat-lbl">Revendedores excl.</div></div>
+            <div class="dv-stat"><div class="dv-stat-val">65+</div><div class="dv-stat-lbl">Anos de história</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Por que o Mercado Livre é estratégico para a Della Via?</h3>
+        <ul>
+          <li>O ML é o maior marketplace da América Latina — mais de <strong>60% das compras online no Brasil passam por marketplaces</strong></li>
+          <li>Pneus de passeio (principal categoria da Della Via) lideram a demanda no canal digital, especialmente kits de 4 pneus para aros 14 e 15</li>
+          <li>Concorrentes já estabelecidos no ML (Achei Pneus, PneuStore, Brittos) demonstram que o canal sustenta alto volume e margens saudáveis</li>
+          <li>A reputação consolidada da Della Via (79,4% de resolução no Reclame Aqui; tempo médio de resposta: 9h) é um diferencial competitivo imediato na plataforma</li>
+          <li>Pneus respondem por <strong>~5% do faturamento de autopeças no ML</strong>, com crescimento acelerado e ainda pouco explorado por grandes redes físicas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fit entre portfólio Della Via e demandas do ML</h3>
+        <ul>
+          <li><strong>Pirelli (maior revendedora AL):</strong> marca líder de buscas no ML — a Della Via pode operar como canal oficial, algo que nenhum concorrente puramente digital possui</li>
+          <li><strong>Bridgestone / Firestone:</strong> boa demanda no ML (Ecopia EP150, Turanza) com menor saturação de revendedores versus Pirelli</li>
+          <li><strong>Linha moto (Pirelli Moto):</strong> único segmento sem retração em 2026; frota de motos supera 30 mi no Brasil</li>
+          <li><strong>Pneu + instalação:</strong> modelo de venda único — compra online com agendamento em Car Centers próprios</li>
+          <li><strong>Linha de carga:</strong> segmento sub-atendido digitalmente; Truck Centers são vantagem real no atendimento B2B</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <p><strong>Oportunidade imediata:</strong> A Della Via possui ativos únicos — marcas premium exclusivas, rede física para instalação e mais de 65 anos de reputação — que nenhum vendedor puramente digital pode replicar no ML. O momento é favorável: o mercado de reposição digital cresce enquanto o canal físico enfrenta pressão de preços de importados asiáticos.</p>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ SUMÁRIO EXECUTIVO ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">01 — Visão Geral</p>
+    <h2>Sumário Executivo</h2>
+    <div class="kpi-grid">
+      <div class="kpi blue"><div class="kpi-val">US$ 3,11 Bi</div><div class="kpi-lbl">Tamanho do mercado brasileiro de pneus em 2024</div><div class="kpi-delta up">▲ Projeção: US$ 4,74 Bi até 2033</div></div>
+      <div class="kpi red"><div class="kpi-val">–5,8%</div><div class="kpi-lbl">Queda nas vendas da indústria nacional em 2025 (ANIP)</div><div class="kpi-delta down">▼ 37,7 mi vs. 40 mi de unidades em 2024</div></div>
+      <div class="kpi"><div class="kpi-val">56,3 mi</div><div class="kpi-lbl">Previsão de pneus vendidos no Brasil em 2026</div><div class="kpi-delta">Reposição: 38,63 mi de unidades</div></div>
+      <div class="kpi green"><div class="kpi-val">4,4% CAGR</div><div class="kpi-lbl">Crescimento projetado do mercado 2025–2033</div><div class="kpi-delta up">▲ Liderado pelo segmento de reposição</div></div>
+    </div>
+    <div class="callout info">
+      <p><strong>Contexto crítico:</strong> Pneus importados respondem por <strong>69% das vendas de reposição</strong> no 1º trimestre de 2026 — contra apenas 27% em 2020. Esse desequilíbrio cria dois vetores simultâneos: pressão de preço nos produtos nacionais no varejo físico e <strong>oportunidade real para a Della Via no canal digital</strong>, posicionando marcas premium (Pirelli, Bridgestone) com argumento diferenciado de qualidade, garantia e serviço especializado.</p>
+    </div>
+    <p>O segmento de pneus no Mercado Livre Brasil consolida-se como canal de reposição de alto volume, liderado por pneus de passeio (aros 13–17), kits de 4 pneus e marcas premium com expressivo volume de avaliações positivas. O canal digital responde por cerca de 5% do faturamento de autopeças no ML — um potencial ainda amplamente inexplorado por grandes redes físicas como a Della Via.</p>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ CRESCIMENTO ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">02 — Crescimento</p>
+    <h2>Crescimento por Categoria</h2>
+    <div class="g2">
+      <div>
+        <h3>Pneus de Passeio (Leves)</h3>
+        <p>Maior fatia do mercado. Em 2025 registrou retração de <strong>5,4%</strong> no total, puxada por queda de 7,2% no segmento de reposição. No ML, é ainda a categoria com maior volume de anúncios e transações — especialmente kits de 4 pneus para aros 14 e 15, coração do portfólio da Della Via.</p>
+        <span class="badge b-red">–7,2% na reposição em 2025</span>
+        <h3 style="margin-top:18px">Pneus de Carga</h3>
+        <p>Retração de <strong>7,9% em 2025</strong> e de <strong>14,9% no 1º tri de 2026</strong> — o mais impactado pela concorrência asiática. Ticket elevado com menor volume no canal online. A Della Via, com seus Truck Centers, possui diferencial real para atender este segmento via B2B digital.</p>
+        <span class="badge b-red">–14,9% no 1º tri de 2026</span>
+      </div>
+      <div>
+        <h3>Pneus para Motocicletas</h3>
+        <p>Único segmento com <strong>estabilidade</strong> em 2025 e no início de 2026. Alta rotatividade no ML — vendedores Michelin, Levorin e Clube da Borracha acumulam mais de 10 mil vendas cada. Alta oportunidade para a Della Via, que comercializa toda a linha Pirelli Moto.</p>
+        <span class="badge b-green">Estável 2025–2026</span>
+        <h3 style="margin-top:18px">Pneus OTR / Off-Road</h3>
+        <p>Em expansão digital, com importados representando <strong>62% do mercado em 2025</strong>. Modelos AT (All-Terrain) para pickups e SUVs crescem nas plataformas digitais, especialmente aros 17–18. Competição de marcas asiáticas a preços agressivos.</p>
+        <span class="badge b-gold">62% importados em 2025</span>
+      </div>
+    </div>
+    <h3>Referências de crescimento — mercado global e local</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Mercado</th><th>Valor atual</th><th>Projeção</th><th>CAGR</th><th>Principal driver</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Brasil (total)</strong></td><td>US$ 3,11 Bi (2024)</td><td>US$ 4,74 Bi (2033)</td><td><span class="badge b-green">4,40%</span></td><td>Reposição + veículos elétricos</td></tr>
+          <tr><td>Global automotivo</td><td>US$ 105 Bi (2021)</td><td>US$ 115 Bi (2027)</td><td><span class="badge b-green">&gt;3%</span></td><td>Aftermarket + novos veículos</td></tr>
+          <tr><td>E-commerce automotivo global</td><td>—</td><td>US$ 267,8 Bi (2032)</td><td><span class="badge b-green">16,5%</span></td><td>Digitalização + DIY</td></tr>
+          <tr><td>Pneus no ML Brasil</td><td>~5% da categoria autopeças</td><td>Em expansão acelerada</td><td><span class="badge b-gold">Crescente</span></td><td>Preço competitivo + conveniência</td></tr>
+          <tr><td>Segmento pneus (20 anos)</td><td>—</td><td>+150% estimado</td><td><span class="badge b-blue">Longo prazo</span></td><td>Aros maiores + VEs (McKinsey)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--muted)">Fontes: IMARC Group (2025), Meticulous Market Research (2025), ANIP (jan–abr 2026), dados ML via Sincopeças/Portal da Autopeca, McKinsey via Blog Engecass</p>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ PRODUTOS MAIS VENDIDOS ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">03 — Produtos</p>
+    <h2>Produtos Mais Vendidos no Mercado Livre</h2>
+    <div class="g2">
+      <div>
+        <h3>Marcas com maior volume na plataforma</h3>
+        <div class="brand-item"><div class="brand-dot" style="background:#fff8e0;color:#b8860b">PI</div><div><div class="brand-name">Pirelli</div><div class="brand-desc">Cinturato P1 Plus, Scorpion — líder de buscas. Canal oficial e revendedores. Aros 14–19. <strong>Portfólio central da Della Via.</strong></div></div></div>
+        <div class="brand-item"><div class="brand-dot" style="background:#e8f8f5;color:#0f6e56">MI</div><div><div class="brand-name">Michelin</div><div class="brand-desc">Primacy 4, Energy XM2+. Canal oficial com +10 mil vendidos e nota 4.8–4.9★. Referência em durabilidade (80.000+ km).</div></div></div>
+        <div class="brand-item"><div class="brand-dot" style="background:#fdf0ef;color:#7f1d1d">BR</div><div><div class="brand-name">Bridgestone</div><div class="brand-desc">Ecopia EP150, Turanza. Menor saturação de revendedores vs. Pirelli. <strong>Marca oficial Della Via.</strong></div></div></div>
+        <div class="brand-item"><div class="brand-dot" style="background:#eff6ff;color:#1e40af">CO</div><div><div class="brand-name">Continental / Barum</div><div class="brand-desc">EcoContact 6, PowerContact 2. Tecnologia EcoPlus. Aros 14–18. Segmento premium.</div></div></div>
+        <div class="brand-item"><div class="brand-dot" style="background:#f0f1f5;color:#4b5563">WL</div><div><div class="brand-name">Westlake / Speedmax</div><div class="brand-desc">Importadas asiáticas. Preços até 30% menores. Crescimento acelerado no ML. Concorrência a monitorar.</div></div></div>
+      </div>
+      <div>
+        <h3>Medidas mais vendidas e buscadas</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Medida</th><th>Aplicação</th><th>Volume</th></tr></thead>
+            <tbody>
+              <tr><td>175/70 R13</td><td>Uno, Palio, Fiesta</td><td><span class="badge b-green">Alto</span></td></tr>
+              <tr><td>175/65 R14</td><td>Onix, HB20, Polo</td><td><span class="badge b-green">Muito alto</span></td></tr>
+              <tr><td>185/65 R14</td><td>Etios, Logan, Sandero</td><td><span class="badge b-green">Alto</span></td></tr>
+              <tr><td>195/65 R15</td><td>Civic, Golf, Corolla</td><td><span class="badge b-gold">Médio-alto</span></td></tr>
+              <tr><td>205/60 R16</td><td>Corolla, HR-V, T-Cross</td><td><span class="badge b-gold">Médio</span></td></tr>
+              <tr><td>225/55 R18</td><td>Compass, Tiguan</td><td><span class="badge b-gold">Médio</span></td></tr>
+              <tr><td>265/60 R18</td><td>Hilux, Ranger, SW4</td><td><span class="badge b-blue">Crescente</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Formatos de venda mais recorrentes</h3>
+        <ul>
+          <li><strong>Kit 4 pneus:</strong> formato dominante — eleva ticket e dilui custo logístico</li>
+          <li><strong>Kit 2 pneus:</strong> popular para reposição por eixo</li>
+          <li><strong>Pneu unitário:</strong> reposição emergencial e estepe</li>
+          <li><strong>Pneu + instalação:</strong> diferencial exclusivo da Della Via com Car Centers</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout success">
+      <p><strong>Destaque de plataforma:</strong> Vendedores líderes no ML (PneuStore, Achei Pneus, Brittos Pneus) acumulam entre 1.000 e +10.000 vendas. A Michelin opera canal oficial com nota 4.8–4.9★. A Della Via pode replicar e superar esse posicionamento aproveitando sua exclusividade como maior revendedora Pirelli da América Latina — credencial que nenhum concorrente digital possui.</p>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ TICKET MÉDIO ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">04 — Precificação</p>
+    <h2>Ticket Médio por Segmento e Marca</h2>
+    <div class="callout info">
+      <p><strong>Metodologia:</strong> Valores estimados com base em faixas de preços observadas no Mercado Livre Brasil (2025–2026), dados de revendedores credenciados e publicações especializadas. Preços variam conforme aro, medida e quantidade adquirida.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Marca / Linha</th><th>Preço unitário (R$)</th><th>Kit 4 pneus (R$)</th><th>Posicionamento</th><th>Destaque</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Michelin</strong> Primacy 4, Energy XM2+</td><td>R$ 450 – R$ 900</td><td>R$ 1.800 – 3.600</td><td><span class="badge b-red">Premium</span></td><td>80.000+ km comprovados</td></tr>
+          <tr><td><strong>Pirelli</strong> Cinturato P1, Scorpion</td><td>R$ 280 – R$ 750</td><td>R$ 1.120 – 3.000</td><td><span class="badge b-gold">Médio-premium</span></td><td>Líder de buscas no ML</td></tr>
+          <tr><td><strong>Continental / Barum</strong></td><td>R$ 320 – R$ 750</td><td>R$ 1.280 – 3.000</td><td><span class="badge b-gold">Médio-premium</span></td><td>Tecnologia EcoPlus</td></tr>
+          <tr><td><strong>Bridgestone</strong> Ecopia, Turanza</td><td>R$ 280 – R$ 680</td><td>R$ 1.120 – 2.720</td><td><span class="badge b-gold">Médio-premium</span></td><td>Eficiência energética</td></tr>
+          <tr><td><strong>Goodyear</strong> Assurance, Eagle F1</td><td>R$ 250 – R$ 650</td><td>R$ 1.000 – 2.600</td><td><span class="badge b-gold">Médio</span></td><td>Melhor custo por km</td></tr>
+          <tr><td><strong>Kelly</strong> Edge Touring</td><td>R$ 180 – R$ 320</td><td>R$ 720 – 1.280</td><td><span class="badge b-green">Econômico</span></td><td>Sub-marca Goodyear</td></tr>
+          <tr><td><strong>Westlake / Speedmax</strong></td><td>R$ 160 – R$ 380</td><td>R$ 640 – 1.520</td><td><span class="badge b-green">Econômico</span></td><td>Até 30% abaixo das nacionais</td></tr>
+          <tr><td><strong>Pneus de moto</strong> Pirelli / Levorin</td><td>R$ 200 – R$ 600</td><td>Kit 2 un.: R$ 400–1.200</td><td><span class="badge b-blue">Variável</span></td><td>Alta rotatividade no ML</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <h3>Ticket médio estimado — Mercado Livre Brasil</h3>
+        <ul>
+          <li>Pneu de passeio unitário: <strong>~R$ 350</strong></li>
+          <li>Kit 4 pneus populares (aros 14–15): <strong>~R$ 1.200–1.600</strong></li>
+          <li>Kit 4 pneus premium (Pirelli/Michelin): <strong>~R$ 2.400–3.200</strong></li>
+          <li>Par pneus de moto: <strong>~R$ 500–900</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Estratégias de precificação mais utilizadas</h3>
+        <ul>
+          <li>Promoção "leve 4, pague 3" — especialmente em marcas mid-tier</li>
+          <li>Parcelamento sem juros em até 12x — viabiliza ticket premium</li>
+          <li>Frete grátis real em kits acima de R$ 800 (configurar com precisão)</li>
+          <li>Desconto adicional de 5–10% no Pix</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ OPORTUNIDADES ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">05 — Estratégia</p>
+    <h2>Oportunidades no ML para a Della Via Pneus</h2>
+    <div class="g3" style="margin-bottom:20px">
+      <div class="opp-card"><h4>🏆 Canal Oficial Pirelli no ML</h4><p>Como maior revendedora Pirelli da América Latina, a Della Via pode operar o canal oficial da marca no ML — credencial que nenhum concorrente digital possui. Garante buy-box prioritário e chancela de autenticidade.</p></div>
+      <div class="opp-card"><h4>🔧 Pneu + Instalação</h4><p>Modelo único no ML: compra online com agendamento de instalação em Car Centers próprios em SP, RJ e PR. Diferencial impossível de replicar por vendedores puramente digitais.</p></div>
+      <div class="opp-card"><h4>🏍️ Pirelli Moto</h4><p>Único segmento sem retração em 2026. Frota de +30 mi de motos no Brasil com alta rotatividade de pneus. A linha Pirelli Moto é sub-representada por grandes redes no canal digital.</p></div>
+      <div class="opp-card"><h4>🔋 SUVs e Veículos Elétricos</h4><p>Pneus premium em aros 17–20 para SUVs e VEs (BYD, GWM). Alta margem, produto escasso no ML, e a Della Via já possui o SKU no estoque físico dos Car Centers.</p></div>
+      <div class="opp-card"><h4>🚚 Frota e B2B Digital</h4><p>Com 10 Truck Centers e parcerias Bridgestone para carga, a Della Via pode atender frotas e transportadores — canal com ticket alto e recorrência garantida.</p></div>
+      <div class="opp-card"><h4>📦 Kits Sazonais e Regionais</h4><p>Bundles por estação (inverno úmido Sul/Sudeste) e promoções regionais utilizando os pontos físicos como centros de distribuição — menor prazo de entrega e frete mais competitivo.</p></div>
+    </div>
+    <div class="dark-box">
+      <h3>Janela estratégica: posicionamento premium em momento de pressão de preço</h3>
+      <p>Com pneus importados derrubando o market share das marcas nacionais de 73% (2020) para 31% (1T2026), surge um vácuo claro: consumidores que querem qualidade e segurança, mas não encontram nas marcas desconhecidas. A Della Via, como distribuidora oficial de Pirelli e Bridgestone, ocupa exatamente esse espaço — produto de alto padrão, autenticidade garantida, rede de suporte e serviço especializado. O canal digital amplifica esse posicionamento para além das lojas físicas.</p>
+      <ul>
+        <li>Enfatizar certificações, garantias e autenticidade nos anúncios do ML</li>
+        <li>Usar os 65+ anos de tradição como argumento de confiança nas descrições</li>
+        <li>Resposta rápida a perguntas e avaliações — a estrutura de atendimento da Della Via já suporta isso</li>
+        <li>Explorar o Mercado Ads para anúncios patrocinados nos termos de maior volume (Pirelli Cinturato, Bridgestone Ecopia, kit 4 pneus aro 15)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ PALAVRAS BUSCADAS ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">06 — Busca</p>
+    <h2>Análise de Palavras Mais Buscadas</h2>
+    <div class="g2">
+      <div>
+        <h3>Termos de alta intenção de compra</h3>
+        <div style="margin-bottom:14px">
+          <span class="tag">pneu aro 14</span><span class="tag">kit 4 pneus aro 15</span><span class="tag">pneu pirelli cinturato</span><span class="tag">pneu michelin aro 15</span><span class="tag">pneu 185 65 r14</span><span class="tag">pneu 195 65 r15</span><span class="tag">pneu moto aro 18</span><span class="tag">kit pneus onix</span><span class="tag">pneu hb20</span><span class="tag">pneu hilux</span><span class="tag">pneu bridgestone ecopia</span><span class="tag">pneu suv aro 18</span><span class="tag">pneu goodyear assurance</span><span class="tag">pneu all terrain</span><span class="tag">pneu mais barato</span><span class="tag">pneu pirelli scorpion</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Padrão de busca</th><th>Perfil do comprador</th></tr></thead>
+            <tbody>
+              <tr><td>Modelo do carro</td><td>Ex: "pneu HB20" — busca praticidade, não sabe a medida</td></tr>
+              <tr><td>Marca + modelo</td><td>Ex: "Pirelli Cinturato P1" — já decidido, busca menor preço</td></tr>
+              <tr><td>Medida técnica</td><td>Ex: "185/65 R14" — perfil técnico, comprador experiente</td></tr>
+              <tr><td>Custo / preço</td><td>Ex: "pneu barato" — alta sensibilidade ao preço</td></tr>
+              <tr><td>Kit de 4 pneus</td><td>Ex: "kit 4 pneus" — troca completa, ticket maior</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Como otimizar anúncios para buscas orgânicas</h3>
+        <ul>
+          <li>Título com <strong>medida + marca + modelo:</strong> "Pneu 185/65 R14 Pirelli Cinturato P1 Plus"</li>
+          <li><strong>Compatibilidade veicular</strong> declarada — preencher campo com modelos de carro compatíveis</li>
+          <li>Usar variações de medida como múltiplos SKUs para ampliar alcance</li>
+          <li>Títulos sem símbolos especiais que o algoritmo não indexa</li>
+          <li>Responder perguntas nas primeiras 24h — melhora ranqueamento orgânico no ML</li>
+        </ul>
+        <div class="callout warn" style="margin-top:14px;margin-bottom:0">
+          <p><strong>Atenção:</strong> Anúncios com "frete grátis" que cobram R$ 300–400 no checkout são fonte frequente de reclamação no Reclame Aqui (caso real registrado em 2025). Configurar política de frete com precisão antes de publicar qualquer anúncio com esse benefício.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ CONCORRÊNCIA ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">07 — Competição</p>
+    <h2>Análise da Concorrência no Mercado Livre</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Vendedor</th><th>Avaliação</th><th>Volume aprox.</th><th>Perfil</th><th>Ponto forte</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Achei Pneus</strong></td><td><span class="stars">★★★★★</span> 4.7–4.9</td><td>+5k a +10k</td><td><span class="badge b-blue">Especialista</span></td><td>Alta variedade e preços competitivos</td></tr>
+          <tr><td><strong>PneuStore</strong></td><td><span class="stars">★★★★★</span> 4.8</td><td>+1k a +10k</td><td><span class="badge b-blue">Especialista</span></td><td>Catálogo amplo, frete nacional</td></tr>
+          <tr><td><strong>Brittos Pneus</strong></td><td><span class="stars">★★★★★</span> 4.9</td><td>+1k</td><td><span class="badge b-gold">Regional-premium</span></td><td>Pirelli oficial, alto ticket</td></tr>
+          <tr><td><strong>Michelin (Oficial)</strong></td><td><span class="stars">★★★★★</span> 4.8–4.9</td><td>+10k</td><td><span class="badge b-red">Marca própria</span></td><td>Credibilidade, canal direto D2C</td></tr>
+          <tr><td><strong>Clube da Borracha</strong></td><td><span class="stars">★★★★★</span> 4.8–4.9</td><td>+5k</td><td><span class="badge b-blue">Especialista</span></td><td>Forte em pneus de moto e bike</td></tr>
+          <tr><td><strong>PNEUGREEN</strong></td><td><span class="stars">★★★★★</span> 4.9</td><td>+1k</td><td><span class="badge b-green">Econômico</span></td><td>Preços baixos, boa reputação</td></tr>
+          <tr><td><strong>Casas Bahia</strong></td><td><span class="stars">★★★★★</span> 4.9–5.0</td><td>+500 a +1k</td><td><span class="badge b-gray">Varejista geral</span></td><td>Crédito e parcelamento facilitado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <h3>Fatores de sucesso no canal digital</h3>
+        <ul>
+          <li>Fotos profissionais: múltiplos ângulos + detalhe da banda de rodagem</li>
+          <li>Compatibilidade veicular declarada no anúncio</li>
+          <li>Frete grátis real ou prazo claro e realista</li>
+          <li>Garantia explícita (mínimo 5 anos para pneus nacionais)</li>
+          <li>Nota Fiscal inclusa obrigatoriamente</li>
+          <li>Avaliação acima de 4.7★ com histórico consolidado</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Marcas emergentes a monitorar</h3>
+        <ul>
+          <li><strong>Yokohama:</strong> avança no segmento premium mid-tier</li>
+          <li><strong>Xbri:</strong> nacional com foco em custo-benefício competitivo</li>
+          <li><strong>Roadking (Argos):</strong> boa relação desempenho/preço, cresce no ML</li>
+          <li><strong>Itaro:</strong> baixo custo, presença crescente em aros 14–15</li>
+          <li><strong>Compasal / Sunny:</strong> asiáticas com INMETRO, competem por preço</li>
+          <li><strong>Dunlop / Sumitomo:</strong> ações digitais crescentes em 2025–2026</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ CADASTROS ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">08 — Catálogo</p>
+    <h2>Análise de Cadastros em Catálogo</h2>
+    <p>A categoria de pneus no ML opera majoritariamente no modelo de <strong>Catálogo Único</strong>, onde múltiplos vendedores concorrem pelo mesmo produto. A qualidade do cadastro é o principal diferencial para conquistar o buy-box e se destacar nas buscas orgânicas.</p>
+    <div class="g3">
+      <div class="card">
+        <h3>Atributos obrigatórios</h3>
+        <ul>
+          <li>Marca e modelo do pneu</li>
+          <li>Medida completa (ex: 185/65 R14)</li>
+          <li>Índice de carga e velocidade</li>
+          <li>Aro em polegadas</li>
+          <li>Tipo de construção (radial/diagonal)</li>
+          <li>Estação de uso</li>
+          <li>Quantidade na embalagem</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Qualidade de imagens</h3>
+        <ul>
+          <li>Mínimo 6 fotos por produto</li>
+          <li>Fundo branco na imagem principal</li>
+          <li>Detalhe da banda de rodagem</li>
+          <li>Lateral com especificações visíveis</li>
+          <li>Foto do kit (2 ou 4 unidades)</li>
+          <li>Tabela de compatibilidade veicular</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Compatibilidade e aplicação</h3>
+        <ul>
+          <li>Listar modelos de carro compatíveis</li>
+          <li>Informar se é OEM ou reposição</li>
+          <li>Destacar faixa de uso (urbano/estrada)</li>
+          <li>Indicar se instalação está inclusa</li>
+          <li>Nota fiscal e prazo de garantia explícitos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout danger">
+      <p><strong>Principal risco de cadastro:</strong> Cerca de 13% dos produtos de autopeças vendidos online geraram disputas entre compradores e vendedores — a causa principal é medida incorreta ou descrição inadequada. Pneus pesam 8–11 kg por unidade, tornando a logística reversa extremamente onerosa. Um cadastro preciso é a melhor prevenção.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Elemento</th><th>Impacto</th><th>Recomendação prática</th></tr></thead>
+        <tbody>
+          <tr><td>Título com medida + marca + modelo</td><td><span class="badge b-green">Alto</span></td><td>"Pneu 185/65 R14 Pirelli Cinturato P1 Plus"</td></tr>
+          <tr><td>Compatibilidade com modelos de carro</td><td><span class="badge b-green">Alto</span></td><td>Preencher campo veicular obrigatoriamente</td></tr>
+          <tr><td>Descrição com tabela de especificações</td><td><span class="badge b-gold">Médio-alto</span></td><td>Índice de carga, velocidade, treadwear, temperatura</td></tr>
+          <tr><td>Vídeo do produto (instalação / detalhe)</td><td><span class="badge b-gold">Médio</span></td><td>Reduz dúvidas e aumenta confiança do comprador</td></tr>
+          <tr><td>Perguntas respondidas em até 24h</td><td><span class="badge b-green">Alto</span></td><td>Melhora ranqueamento orgânico na plataforma</td></tr>
+          <tr><td>Certificação INMETRO declarada</td><td><span class="badge b-green">Alto</span></td><td>Obrigatório — destacar no título ou cabeçalho do anúncio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ MONITORAMENTO ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">09 — Inteligência Competitiva</p>
+    <h2>Monitoramento de Concorrência e Precificação Automática</h2>
+    <div class="g2">
+      <div>
+        <h3>Estratégias de monitoramento recomendadas</h3>
+        <ul>
+          <li><strong>Acompanhar "Mais Vendidos"</strong> da categoria regularmente (filtro nativo do ML)</li>
+          <li><strong>Alertas de preço</strong> via ferramentas integradas ao ML (JET Intelligence, Plugg.to, Bling ERP)</li>
+          <li><strong>Monitorar avaliações dos concorrentes</strong> para identificar reclamações recorrentes e capturar diferencial competitivo</li>
+          <li><strong>Sazonalidade:</strong> Black Friday (nov), trocas pré-viagem (dez–jan), chuvas Sul/Sudeste (mar–abr) são picos de demanda</li>
+          <li><strong>Share of Voice:</strong> acompanhar quais marcas e SKUs dominam as primeiras posições de busca orgânica</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Precificação automática (repricing)</h3>
+        <p>O ML permite ferramentas de repricing automático integradas via API. Para pneus:</p>
+        <ul>
+          <li><strong>Margem mínima por SKU</strong> — evita guerra de preços desestruturada</li>
+          <li><strong>Regra de buy-box:</strong> estar dentro do melhor preço + frete mantém posição preferencial no catálogo</li>
+          <li><strong>Custo logístico:</strong> pneus pesam 8–11 kg; frete representa 10–25% do ticket dependendo da região</li>
+          <li><strong>Promoções programadas</strong> para datas sazonais com orçamento controlado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info">
+      <p><strong>Ferramentas de publicidade do ecossistema ML:</strong> O ML disponibiliza o <strong>Mercado Ads</strong> (publicidade patrocinada via Product Ads e Display Ads), integração com ERPs via API e painel central de gestão de vendas. Para pneus, a integração de estoque em tempo real é crítica para evitar cancelamentos por falta de produto — um dos principais motivos de penalização na plataforma.</p>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <h3>Mercado Ads — publicidade paga no ML</h3>
+        <ul>
+          <li><strong>Product Ads:</strong> exibição prioritária nos resultados de busca por palavra-chave (CPC)</li>
+          <li><strong>Display Ads:</strong> banners em páginas de categoria e produto</li>
+          <li>Ideal para visibilidade em termos competitivos como "pirelli aro 15" e "kit 4 pneus"</li>
+          <li>Campanhas sazonais com orçamento e período definidos</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Integração operacional recomendada</h3>
+        <ul>
+          <li>ERP integrado para sincronização de estoque em tempo real</li>
+          <li>Rotina de atualização de preços 2x ao dia (manhã e tarde)</li>
+          <li>Equipe de atendimento dedicada com SLA de resposta &lt;4h</li>
+          <li>Política de troca e devolução clara e publicada em todos os anúncios</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ RECLAMAÇÕES ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">10 — Consumidor</p>
+    <h2>Reclamações Reais, Avaliações e FAQs</h2>
+    <div class="g2">
+      <div>
+        <h3>Perfil de avaliações positivas (4–5 ★)</h3>
+        <div class="callout success">
+          <p>Os principais vendedores de pneus no ML mantêm entre 4.7 e 4.9★. Os fatores mais elogiados pelos compradores incluem:</p>
+        </div>
+        <ul>
+          <li>Entrega dentro do prazo com embalagem adequada (sem amasso ou corte)</li>
+          <li>Produto original, com medida exatamente como anunciada</li>
+          <li>Nota Fiscal enviada junto ao produto</li>
+          <li>Boa aderência e desempenho após instalação</li>
+          <li>Atendimento ágil e resolução rápida de dúvidas</li>
+          <li>Frete grátis efetivamente aplicado no checkout</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Principais causas de reclamação — padrão do segmento</h3>
+        <div class="callout danger">
+          <p>Dados coletados do Reclame Aqui para vendedores de pneus no ML (2024–2026):</p>
+        </div>
+        <ul>
+          <li><strong>Atraso na entrega</strong> — principal reclamação; prazo prometido não cumprido</li>
+          <li><strong>Cancelamento por falta de estoque</strong> após pagamento — dinheiro retido por dias</li>
+          <li><strong>Produto com medida errada entregue</strong> — cadastro impreciso ou separação incorreta</li>
+          <li><strong>Frete "grátis" cobrado no checkout</strong> — anúncio com informação enganosa</li>
+          <li><strong>Pós-venda sem resposta</strong> — pneu com defeito e vendedor omisso</li>
+          <li><strong>Produto indicado como entregue mas não recebido</strong> — falha logística</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Reclamações reais publicadas no Reclame Aqui (2024–2026)</h3>
+
+    <div class="complaint">
+      <div class="complaint-header"><span class="complaint-src">PneuStore via ML · Reclame Aqui</span><span class="complaint-date">Dez 2025</span></div>
+      <div class="complaint-title">Atraso superior a 30 dias — pneu não entregue e sem solução</div>
+      <p class="complaint-body">"Através do Mercado Livre realizei compra de um produto PneuStore. Já está com mais de 30 dias, não recebi o produto e estou sem solução do que está havendo com a mercadoria. Tentei entrar em contato com a PneuStore e Mercado Livre — ambas não obtiveram solução."</p>
+    </div>
+
+    <div class="complaint">
+      <div class="complaint-header"><span class="complaint-src">PneuStore via ML · Reclame Aqui</span><span class="complaint-date">Mai 2025</span></div>
+      <div class="complaint-title">Pneu não enviado; prejuízo em vistoria de transporte escolar agendada</div>
+      <p class="complaint-body">"Trabalho com transporte escolar — tenho uma vistoria agendada amanhã e vou perder esse agendamento que já foi pago. Solicitei o pneu com urgência. A PneuStore e o Reclame Aqui não me respondem. Preciso saber onde está essa mercadoria."</p>
+    </div>
+
+    <div class="complaint">
+      <div class="complaint-header"><span class="complaint-src">CIAPneus via ML · Reclame Aqui</span><span class="complaint-date">Dez 2024</span></div>
+      <div class="complaint-title">Preço suspeito (R$ 100 vs. R$ 259 no concorrente) — pneu nunca enviado antes de viagem em família</div>
+      <p class="complaint-body">"Encontrei o pneu por R$ 100 no ML contra R$ 259 no Carrefour. Comprei 4 unidades na CIAPneus. No dia da entrega prometida, fui contatar a loja — o produto não havia sido enviado. Precisava dos pneus para uma viagem em família marcada há meses."</p>
+    </div>
+
+    <div class="complaint">
+      <div class="complaint-header"><span class="complaint-src">ML · Reclame Aqui — Propaganda enganosa</span><span class="complaint-date">2025</span></div>
+      <div class="complaint-title">Frete "grátis" anunciado, mas cobrado ~R$ 400 no checkout pelo peso</div>
+      <p class="complaint-body">"Estou tentando comprar 4 pneus, mas o Mercado Livre tem ofertas com a descrição 'frete grátis' — quando adicionamos no carrinho, cobra quase R$ 400 pelo peso. Entendo que é pesado, mas retirem essa opção: é propaganda enganosa. Há mais de uma oferta assim na plataforma."</p>
+    </div>
+
+    <div class="complaint">
+      <div class="complaint-header"><span class="complaint-src">Brittos Pneus via ML · Reclame Aqui</span><span class="complaint-date">Fev 2026</span></div>
+      <div class="complaint-title">Pneus Pirelli comprados com entrega prometida em 06/02 — viagem afetada por atraso</div>
+      <p class="complaint-body">"Comprei dois pneus Pirelli em 03/02 com promessa de entrega em 06/02. Tinha uma viagem programada e precisava do produto na data. A entrega não foi cumprida e não recebi retorno adequado sobre o novo prazo."</p>
+    </div>
+
+    <div class="callout warn" style="margin-top:16px">
+      <p><strong>Referência judicial (TJDFT, out 2025):</strong> Consumidor adquiriu pneu por R$ 1.019,92 no ML. O sistema indicou entrega realizada, mas o produto não chegou. A 1ª Turma Recursal do DF manteve a condenação solidária da plataforma e da loja à restituição integral. (Processo 0704712-37.2025.8.07.0004.) O caso reforça a responsabilidade compartilhada do marketplace com o vendedor em falhas logísticas.</p>
+    </div>
+
+    <h3>Perguntas frequentes dos compradores</h3>
+    <div class="faq"><div class="faq-q">O pneu anunciado é novo ou recauchutado?</div><div class="faq-a">Declarar explicitamente no anúncio. Pneus novos devem ter ano de fabricação informado — recomendado não superior a 2 anos para passeio.</div></div>
+    <div class="faq"><div class="faq-q">Qual é a medida correta para meu carro?</div><div class="faq-a">Está na lateral do pneu atual ou no manual do veículo. Incluir tabela de compatibilidade no anúncio reduz devolução e aumenta conversão.</div></div>
+    <div class="faq"><div class="faq-q">O produto vem com Nota Fiscal?</div><div class="faq-a">Obrigatório no ML. A NF é pré-requisito para qualquer troca ou acionamento de garantia.</div></div>
+    <div class="faq"><div class="faq-q">Vocês instalam o pneu?</div><div class="faq-a">Declarar claramente no anúncio. A Della Via pode oferecer este diferencial via agendamento nos Car Centers próprios.</div></div>
+    <div class="faq"><div class="faq-q">Qual é a garantia?</div><div class="faq-a">Pirelli e Bridgestone oferecem garantia de 5 anos contra defeito de fabricação. Indicar o prazo explicitamente em todos os anúncios.</div></div>
+    <div class="faq"><div class="faq-q">O pneu tem INMETRO?</div><div class="faq-a">Obrigatório no Brasil. Todos os pneus devem ter certificação INMETRO com etiqueta de eficiência energética e aderência. Destacar no anúncio.</div></div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ MACRO ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">11 — Contexto Macro</p>
+    <h2>Dados Oficiais do Setor</h2>
+    <div class="kpi-grid">
+      <div class="kpi blue"><div class="kpi-val">123,9 mi</div><div class="kpi-lbl">Veículos em circulação no Brasil em 2024</div><div class="kpi-delta up">▲ +4% vs. 2023 — Ministério dos Transportes</div></div>
+      <div class="kpi"><div class="kpi-val">63,3 mi</div><div class="kpi-lbl">Automóveis de passeio na frota nacional (2024)</div><div class="kpi-delta">51% do total da frota brasileira</div></div>
+      <div class="kpi green"><div class="kpi-val">+13,5%</div><div class="kpi-lbl">Crescimento nas vendas de automóveis novos em 2024</div><div class="kpi-delta up">Melhor 2º semestre em 10 anos — Fenabrave</div></div>
+      <div class="kpi red"><div class="kpi-val">69%</div><div class="kpi-lbl">Participação de importados no mercado de reposição (1T2026)</div><div class="kpi-delta down">▼ Era apenas 27% em 2020 — ANIP</div></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Fabricante</th><th>Origem / Operação Brasil</th><th>Presença no ML</th><th>Posição de mercado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pirelli</strong></td><td>Itália — fábricas em SP</td><td><span class="badge b-green">Forte</span></td><td>Líder pneus passeio premium; maior revendedora AL: Della Via</td></tr>
+          <tr><td><strong>Bridgestone</strong></td><td>Japão — fábricas em SP e BA</td><td><span class="badge b-gold">Médio</span></td><td>Ecopia EP150, Turanza — carga e passeio; Della Via é distribuidora oficial</td></tr>
+          <tr><td><strong>Michelin</strong></td><td>França — fábricas em SP</td><td><span class="badge b-green">Forte (canal próprio)</span></td><td>Primacy, Energy — top durabilidade; canal direto no ML</td></tr>
+          <tr><td><strong>Goodyear / Kelly</strong></td><td>EUA — fábricas em SP</td><td><span class="badge b-gold">Médio</span></td><td>Assurance, Eagle — passeio e SUV</td></tr>
+          <tr><td><strong>Continental</strong></td><td>Alemanha</td><td><span class="badge b-gold">Médio</span></td><td>EcoContact, PowerContact — premium tecnológico</td></tr>
+          <tr><td><strong>Importados asiáticos</strong></td><td>China / Indonésia</td><td><span class="badge b-green">Crescimento acelerado</span></td><td>Westlake, Linglong, Acer — custo-benefício agressivo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dark-box">
+      <h3>Alerta setorial: desequilíbrio de mercado e impacto para o vendedor digital</h3>
+      <p>A ANIP formalizou ao Governo Federal, em março de 2026, um manifesto assinado por 40 entidades pedindo medidas urgentes contra práticas de dumping em importações. As ações propostas incluem Licenciamentos Não Automáticos (LNAs) e investigações antidumping aceleradas. Para a Della Via no canal digital:</p>
+      <ul>
+        <li>Possível alta nos preços de importados se tarifas forem implementadas — as marcas premium Pirelli e Bridgestone ganhariam competitividade relativa imediata</li>
+        <li>Consumidores que hoje compram pneus asiáticos baratos podem migrar para marcas certificadas e com suporte especializado</li>
+        <li>Risco de escassez pontual de SKUs importados — janela de captura de demanda para quem tem estoque nacional</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ RECOMENDAÇÕES ══════════════ -->
+<div class="page">
+  <div class="section">
+    <p class="sec-eyebrow">12 — Conclusão</p>
+    <h2>Recomendações Estratégicas para a Della Via no ML</h2>
+    <div class="g3">
+      <div class="opp-card"><h4>1. Operar como canal Pirelli oficial</h4><p>Credenciar a conta Della Via como revendedor oficial Pirelli no ML — garante buy-box prioritário e credibilidade imediata frente a outros vendedores.</p></div>
+      <div class="opp-card"><h4>2. Priorizar kits de 4 pneus</h4><p>Maior ticket médio e melhor eficiência logística. Usar parcelamento sem juros em 12x para viabilizar marcas premium aos consumidores.</p></div>
+      <div class="opp-card"><h4>3. Pneu + instalação</h4><p>Modelo único no ML — compra online com agendamento em Car Centers próprios. Diferencial impossível de replicar por vendedores puramente digitais.</p></div>
+      <div class="opp-card"><h4>4. Cadastros ricos e precisos</h4><p>Compatibilidade veicular, imagens profissionais e especificações completas reduzem devoluções e aumentam conversão orgânica.</p></div>
+      <div class="opp-card"><h4>5. Construir base de avaliações</h4><p>Avaliação acima de 4.7★ com volume (+500 avaliações) é pré-requisito para disputar as primeiras posições de busca. Usar base de clientes físicos para acelerar esse processo.</p></div>
+      <div class="opp-card"><h4>6. Controle de estoque rigoroso</h4><p>Cancelamentos por falta de estoque são a principal causa de penalização no ML. Integração ERP com sincronização em tempo real é essencial antes de escalar.</p></div>
+    </div>
+    <div class="callout gold" style="margin-top:20px">
+      <p><strong>Próximos passos sugeridos pela Ecom Solutions:</strong> (1) Auditoria do portfólio físico da Della Via vs. demanda digital mapeada; (2) Estruturação da conta ML com configurações de frete, política de troca e catálogo inicial; (3) Criação de 30–50 SKUs prioritários com cadastros otimizados; (4) Lançamento de campanha Mercado Ads nos termos de maior volume; (5) Revisão de resultados após 60 dias e expansão de portfólio.</p>
+    </div>
+  </div>
+  <div class="page-footer"><div class="ecom-logo"><div class="ecom-logo-mark">E</div><div class="ecom-logo-text">Ecom Solutions <span>Consultoria Certificada</span></div></div></div>
+</div>
+
+<!-- ══════════════ FONTES ══════════════ -->
+<div class="sources-section">
+  <div class="sources-inner">
+    <div class="sources-header">
+      <div>
+        <div class="sources-title">Fontes e Referências</div>
+        <div class="sources-subtitle">Período de coleta: janeiro de 2024 a maio de 2026 · Compilado por Ecom Solutions para uso exclusivo da Della Via Pneus</div>
+      </div>
+    </div>
+    <div class="sources-grid">
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>ANIP — Assoc. Nacional da Indústria de Pneumáticos</strong><br>Dados de vendas 2024, 2025 e 1º tri 2026. Manifesto ao Governo Federal, 40 entidades (mar 2026).</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>IMARC Group</strong><br>Brazil Tire Market Report 2024–2033. Mercado: US$ 3,11 Bi (2024) → US$ 4,74 Bi (2033). CAGR 4,40%.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Mordor Intelligence</strong><br>Mercado global de pneus automotivos 2024–2029. US$ 105 Bi → US$ 115 Bi. CAGR &gt;3%.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Meticulous Market Research</strong><br>Global Automotive E-commerce Market 2025–2032. Projeção US$ 267,8 Bi; CAGR 16,5%.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Revista Reparação Automotiva</strong><br>"Demanda estimada de pneus no Brasil em 2026." 4 mar 2026. Previsão de 56,3 mi de unidades.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Peça Mentor / Novo Varejo Automotivo</strong><br>Queda de vendas de reposição: 10,6% no 1T2026 (1 abr 2026) e 5,8% em 2025 (20 jan 2026).</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Reclame Aqui</strong><br>Reclamações: PneuStore, Brittos Pneus, CIAPneus (via ML) — 2024–2026. Taxa de resolução ML: 78% (nov/2025–abr/2026).</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>TJDFT — Tribunal de Justiça do DF e Territórios</strong><br>Processo 0704712-37.2025.8.07.0004. Condenação solidária ML + vendedor por falha na entrega. Out 2025.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Mercado Livre Brasil — lista.mercadolivre.com.br</strong><br>Observação direta de vendedores, avaliações e volumes (mai 2026). Categorias: pneus e acessórios.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Sincopeças / Portal da Autopeca / E-Commerce Brasil</strong><br>Participação de pneus (~5%) no faturamento de autopeças no ML. Dados 2022–2024.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Fenabrave / Ministério dos Transportes / Denatran</strong><br>Frota nacional 123,9 mi (2024); crescimento 13,5% nas vendas de automóveis novos em 2024.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Della Via Pneus — dellavia.com.br · LinkedIn · Reclame Aqui</strong><br>Dados institucionais, rede de lojas e histórico de atendimento. Acesso: mai 2026.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>McKinsey (via Blog Engecass)</strong><br>Projeção de crescimento de 150% no segmento de pneus nos próximos 20 anos (mudança de dimensões e VEs).</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Reciclanip / IBAMA</strong><br>500 mil toneladas de pneus inservíveis coletadas em 2025. R$ 2 Bi investidos em logística reversa desde 2011.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>BigDataCorp — "Perfil do E-commerce Brasileiro"</strong><br>1.911.164 lojas virtuais em 2023; crescimento &gt;20% desde 2014; 83,46% sem loja física.</div></div>
+      <div class="src-item"><div class="src-dot"></div><div class="src-text"><strong>Ecom Solutions — ecomsolutionsbr.com</strong><br>Consultoria Platinum Mercado Livre. Especialistas certificados em marketplaces e e-commerce. Desde 2018.</div></div>
+    </div>
+    <div class="sources-footer">
+      <div class="sources-disclaimer">Este documento foi elaborado em maio de 2026 com base em fontes públicas e dados de plataforma. Dados de mercado podem sofrer alterações conforme novas políticas tarifárias e publicações setoriais. Recomenda-se atualização semestral. Produzido pela Ecom Solutions para uso exclusivo da Della Via Pneus — todos os direitos reservados.</div>
+      <div class="src-ecom">
+        <div class="src-ecom-mark">E</div>
+        <div class="src-ecom-text">Ecom Solutions<span>Consultoria Certificada ML</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
